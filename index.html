@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Watch Now — Limited Access</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red:      #e02020;
+  --red2:     #ff3333;
+  --orange:   #e07b00;
+  --orange2:  #f59e0b;
+  --green:    #00c853;
+  --yellow:   #ffd600;
+  --text:     #ffffff;
+  --muted:    #aaaaaa;
+  --bg:       #0a0a0a;
+  --surface:  #111111;
+  --card:     #1a1a1a;
+  --border:   #2a2a2a;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* LIVE TICKER */
+.ticker-bar {
+  background: var(--red);
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.ticker-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  animation: blink 1.1s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+/* WRAP */
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  text-align: center;
+}
+
+/* EYEBROW */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--red2);
+  margin-bottom: 22px;
+  border: 1px solid rgba(224,32,32,.4);
+  background: rgba(224,32,32,.1);
+  padding: 6px 16px;
+  border-radius: 4px;
+}
+.eyebrow .live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--red2);
+  animation: blink 1.1s ease-in-out infinite;
+}
+
+/* HEADLINE */
+.headline {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(32px, 7vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 18px;
+}
+.headline .highlight {
+  color: var(--yellow);
+  display: block;
+}
+
+/* SUBLINE */
+.subline {
+  font-size: 17px;
+  color: #cccccc;
+  line-height: 1.65;
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+
+/* SOCIAL PROOF */
+.social-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.stars { color: var(--yellow); font-size: 18px; letter-spacing: 2px; }
+.social-divider { color: var(--border); font-size: 18px; }
+.social-count { font-size: 14px; font-weight: 600; color: var(--muted); }
+.social-count strong { color: #fff; }
+
+/* WATCHING NOW */
+.watching-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,200,83,.1);
+  border: 1px solid rgba(0,200,83,.3);
+  border-radius: 30px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 20px;
+  animation: pulse-green 2s ease-in-out infinite;
+}
+.watching-badge .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: blink 1.1s ease-in-out infinite;
+}
+@keyframes pulse-green {
+  0%,100%{ box-shadow: 0 0 0 0 rgba(0,200,83,.2); }
+  50%{ box-shadow: 0 0 0 6px rgba(0,200,83,0); }
+}
+
+/* URGENCY */
+.urgency-bar {
+  background: rgba(224,32,32,.12);
+  border: 1px solid rgba(224,32,32,.3);
+  border-radius: 8px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ff6666;
+  margin-bottom: 28px;
+}
+
+/* CTA */
+.cta-btn {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 28px;
+  padding: 20px 32px;
+  background: linear-gradient(135deg, #e07b00, #f59e0b);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 19px;
+  font-weight: 900;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -.01em;
+  box-shadow: 0 6px 30px rgba(224,123,0,.45);
+  transition: opacity .15s, transform .1s;
+  position: relative;
+  overflow: hidden;
+}
+.cta-btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+@keyframes shimmer { 0%{left:-100%} 100%{left:200%} }
+.cta-btn:hover { opacity: .93; transform: translateY(-1px); }
+.cta-btn:active { transform: scale(.98); }
+</style>
+</head>
+<body>
+
+<div class="ticker-bar">
+  <div class="ticker-dot"></div>
+  LIVE — This video is currently streaming. Access may be removed at any time.
+</div>
+
+<div class="wrap">
+
+  
+
+  <h1 class="headline">
+    The Video They
+    <span class="highlight">Don't Want You to See</span>
+  </h1>
+
+  <p class="subline">Thousands of people have already watched this. They keep trying to take it down. See exactly why — before it disappears again.</p>
+
+  <div class="social-row">
+    <span class="stars">★★★★★</span>
+    <span class="social-divider">|</span>
+    <span class="social-count"><strong>12,400+</strong> people watched this week</span>
+  </div>
+
+  <p style="font-size:15px;font-weight:600;color:#aaa;margin-bottom:20px;"><span style="color:#00c853;margin-right:6px;">●</span><span id="watching-count">3,192</span> people watching right now</p>
+
+  <p style="font-size:14px;font-weight:600;color:#ff6666;margin-bottom:28px;">⚠️ This video may not be available tomorrow</p>
+
+  <a href="#" class="cta-btn" id="main-cta">▶ &nbsp;Watch It Now Before It's Gone</a>
+
+</div>
+
+<script>
+var rootDomain = window.location.hostname.split('.').slice(-2).join('.');
+var ctaURL = 'https://track.' + rootDomain + '/cf/click';
+document.getElementById('main-cta').href = ctaURL;
+
+// Fluctuating viewer count
+(function() {
+  var base = 3192;
+  var el = document.getElementById('watching-count');
+  setInterval(function() {
+    var delta = Math.floor(Math.random() * 11) - 5;
+    base = Math.max(2800, Math.min(3800, base + delta));
+    el.textContent = base.toLocaleString();
+  }, 4000);
+})();
+</script>
+
+</body>
+</html>
